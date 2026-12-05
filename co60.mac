@@ -1,0 +1,6 @@
+# Co-60 source at rest inside the NaI annulus (scintillator model is on by default).
+# Writes output0.root with the ntuple "Scoring" (column fEdep, MeV per decay).
+/control/shell rm -f output*.root
+/run/numberOfThreads 4
+/run/initialize
+/run/beamOn 50000
