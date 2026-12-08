@@ -1,0 +1,8 @@
+# Use after changing /detector/... settings:  /control/execute rebuild.mac
+# 1) flag the geometry as modified, 2) rebuild it NOW (not at beamOn),
+# 3) re-create the viewer scene from the new geometry
+/run/reinitializeGeometry
+/run/initialize
+/vis/drawVolume
+/vis/scene/add/trajectories smooth
+/vis/scene/endOfEventAction accumulate
