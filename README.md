@@ -20,8 +20,9 @@ A Geant4 application with **two detector models** that can be switched at run ti
 - **Cherenkov model.** A 10 GeV proton produces **600 photons per event**; the Frank–Tamm formula predicts 593. The photons form a ring of mean radius **11.6 cm** on the detector plane; Cherenkov angle plus refraction at the aerogel/air surface predicts 11.5 cm. Particles below the Cherenkov threshold (protons below about 2 GeV/c) produce no light.
 - **Cs-137 and Co-60 spectra.** The simulation gives one photopeak at **0.662 MeV** for Cs-137, and photopeaks at **1.173 MeV and 1.333 MeV** (plus a 2.506 MeV sum peak) for Co-60.
 - **Comparison with the lab.** The spectrometer's gain was set with the Cs-137 662 keV line on an oscilloscope. In the lab's lower-level-discriminator (LLD) scan, the two Co-60 photopeaks appear at **7.42 V and 8.41 V**. These two peaks alone give a linear calibration of **6.19 V/MeV**. With only that calibration, the third lab feature (the bump at 1.47 V) falls at **0.212 MeV**, matching the **0.210–0.214 MeV** Compton-backscatter energy from kinematics. This is a check on the *lab* data: the Geant4 model has no lead shield or other surrounding material, so it does not produce a backscatter peak. See [Comparison with the lab spectrometer](#comparison-with-the-lab-spectrometer), which also lists what does *not* agree.
+<img width="1650" height="1425" alt="co60_geant4_vs_lab" src="https://github.com/user-attachments/assets/3862fc1b-d9a5-4843-ad46-996f24e35a25" />
 
-![Geant4 vs lab](docs/figures/co60_geant4_vs_lab.png)
+
 
 ---
 
@@ -156,7 +157,8 @@ d²N / (dx dλ)  =  (2π α z² / λ²) · (1 − 1/(β² n²))
 
 so the spectrum falls as **1/λ²**: short wavelengths dominate, which is why Cherenkov light is blue/UV. The simulated photon wavelengths (ntuple `Photons`, before quantum efficiency) follow this law:
 
-![Cherenkov photon wavelength spectrum](docs/images/cherenkov_wavelength_spectrum.png)
+<img width="1029" height="505" alt="wavelengthinverse" src="https://github.com/user-attachments/assets/6e0d8215-197c-4eba-8887-7d71f31f1ed1" />
+
 *Wavelength of every entry reaching the pixel plane (625,110 entries).*
 
 | 200–900 nm | histogram above (all entries) | independent run, photons only (602,267) | 1/λ² prediction |
